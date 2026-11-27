@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user settings and character customization preferences for PathCraft 3D.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "my"]
+        },
+        "avatarSkin": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "avatarHairStyle": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "avatarHairColor": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "avatarAccentColor": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "activeTimelineId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "language",
+        "avatarSkin",
+        "avatarHairStyle",
+        "avatarHairColor",
+        "avatarAccentColor",
+        "activeTimelineId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CareerTimeline": {
+      "title": "CareerTimeline",
+      "description": "A cloud-synced career and life path simulation timeline with MMK financial trajectory and milestone choices.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "my"]
+        },
+        "branchedFromId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "branchedAtAge": {
+          "type": "number"
+        },
+        "currentAge": {
+          "type": "number"
+        },
+        "currentStageIndex": {
+          "type": "number"
+        },
+        "currentDistrict": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "currentField": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "currentRoleEn": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "currentRoleMy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "currentOutfit": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "netWorthMMK": {
+          "type": "number"
+        },
+        "debtMMK": {
+          "type": "number"
+        },
+        "annualSalaryMMK": {
+          "type": "number"
+        },
+        "annualExpensesMMK": {
+          "type": "number"
+        },
+        "skill": {
+          "type": "number"
+        },
+        "passion": {
+          "type": "number"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "stress": {
+          "type": "number"
+        },
+        "weeklyHours": {
+          "type": "number"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "history": {
+          "type": "array",
+          "description": "Bounded list of up to 20 milestone decision records."
+        },
+        "trajectory": {
+          "type": "array",
+          "description": "Bounded list of up to 25 age-indexed financial and lifestyle snapshots."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "language",
+        "branchedFromId",
+        "branchedAtAge",
+        "currentAge",
+        "currentStageIndex",
+        "currentDistrict",
+        "currentField",
+        "currentRoleEn",
+        "currentRoleMy",
+        "currentOutfit",
+        "netWorthMMK",
+        "debtMMK",
+        "annualSalaryMMK",
+        "annualExpensesMMK",
+        "skill",
+        "passion",
+        "balance",
+        "stress",
+        "weeklyHours",
+        "completed",
+        "history",
+        "trajectory",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile and customization preferences owned strictly by the authenticated user."
+    },
+    "/users/{userId}/timelines/{timelineId}": {
+      "schema": { "$ref": "#/entities/CareerTimeline" },
+      "description": "Cloud-synced career timelines owned strictly by the parent user."
+    }
+  }
+}

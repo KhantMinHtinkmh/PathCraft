@@ -1,0 +1,6 @@
+{
+  "name": "PathCraft 3D — Career & Life Path Simulator",
+  "description": "An educational 3D third-person career and life path simulator in English and Burmese with realistic Myanmar Kyat (MMK) financials, evolving 3D districts and outfits, AI niche career generator, streaming AI reality mentor, and cloud-synced What-If timeline comparisons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
